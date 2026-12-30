@@ -1,0 +1,319 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background 1.5s ease;
+    padding: 15px;
+    position: relative;
+}
+
+/* --- TEMAS DE COLORES --- */
+body.tema-inicio {
+    background: linear-gradient(135deg, #f5e6d3, #e6ccb2);
+}
+
+body.tema-libro-vida {
+    background: linear-gradient(135deg, #ff7b00, #d62828, #f77f00);
+}
+
+body.tema-jack-sally {
+    background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+}
+
+body.tema-cadaver-novia {
+    background: linear-gradient(135deg, #1b263b, #415a77, #778da9);
+}
+
+/* --- CONTENEDOR DE EFECTOS OPTIMIZADO --- */
+#efecto-fondo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particula {
+    position: absolute;
+    will-change: transform, opacity;
+    user-select: none;
+}
+
+/* 1. Pétalos de Cempasúchil (El Libro de la Vida) */
+.petalo {
+    top: -10%;
+    border-radius: 15px 0 15px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    animation: caerPetalo linear infinite;
+}
+
+@keyframes caerPetalo {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.9; }
+    50% { transform: translate3d(35px, 55vh, 0) rotate(180deg); }
+    90% { opacity: 0.85; }
+    100% {
+        transform: translate3d(-25px, 115vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 2. Copos de Nieve (El Extraño Mundo de Jack) */
+.copo {
+    top: -10%;
+    background: radial-gradient(circle, #ffffff 40%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    animation: caerNieve linear infinite;
+}
+
+@keyframes caerNieve {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+    15% { opacity: 0.95; }
+    50% { transform: translate3d(-20px, 55vh, 0); }
+    90% { opacity: 0.8; }
+    100% {
+        transform: translate3d(20px, 115vh, 0);
+        opacity: 0;
+    }
+}
+
+/* 3. Mariposas Azules Luminosas (El Cadáver de la Novia) */
+.mariposa {
+    bottom: -10%;
+    font-size: 18px;
+    color: #90e0ef;
+    text-shadow: 0 0 8px #00b4d8, 0 0 15px #caf0f8;
+    animation: volarMariposa ease-in-out infinite;
+}
+
+@keyframes volarMariposa {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.8) rotate(-10deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.95; }
+    35% { transform: translate3d(30px, -35vh, 0) scale(1.05) rotate(12deg); }
+    70% { transform: translate3d(-30px, -75vh, 0) scale(0.95) rotate(-8deg); }
+    90% { opacity: 0.85; }
+    100% {
+        transform: translate3d(15px, -115vh, 0) scale(1.1) rotate(10deg);
+        opacity: 0;
+    }
+}
+
+/* --- ESTILOS DEL SOBRE --- */
+.sobre-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    z-index: 5;
+}
+
+.sobre-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.sobre {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background-color: #d4a373;
+    border-radius: 5px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #bc8a5f;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+}
+
+.sello-corazon {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    z-index: 4;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.2); }
+}
+
+.instruccion {
+    margin-top: 20px;
+    color: #5c4033;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* --- ESTILOS DE LA CARTA --- */
+.carta {
+    background: rgba(255, 253, 248, 0.94);
+    width: 100%;
+    max-width: 520px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 2;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.carta h2 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.carta p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 25px;
+    min-height: 100px;
+}
+
+button {
+    background-color: #d62828;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#btn-audio {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 10px 14px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    color: #333;
+    font-size: 1.2rem;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* --- PERSONAJES EN LAS ESQUINAS --- */
+.personaje {
+    position: fixed;
+    bottom: 20px;
+    width: 160px;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+.esquina-izq { left: 25px; }
+.esquina-der { right: 25px; }
+
+.personaje img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.personaje span {
+    background: rgba(255,255,255,0.85);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #333;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* --- AJUSTES PARA TELÉFONOS --- */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+        padding-top: 65px;
+    }
+
+    .sobre-wrapper {
+        margin-top: 20vh;
+    }
+
+    .carta {
+        padding: 22px 18px;
+        max-height: 62dvh;
+        overflow-y: auto;
+    }
+
+    .carta h2 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+
+    .carta p {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        min-height: 80px;
+    }
+
+    .personaje {
+        bottom: 10px;
+        width: 105px;
+        height: 135px;
+    }
+
+    .esquina-izq { left: 10px; }
+    .esquina-der { right: 10px; }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tema-inicio">
+
+    <!-- Contenedor optimizado para pétalos, nieve y mariposas -->
+    <div id="efecto-fondo" aria-hidden="true"></div>
+
+    <!-- Audio de tu guitarra -->
+    <audio id="musica-fondo" loop>
+        <source src="guitarra.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón discreto para pausar/reanudar la música -->
+    <button id="btn-audio" class="oculto" title="Música">🎵</button>
+
+    <!-- Personajes en las esquinas -->
+    <div class="personaje esquina-izq">
+        <img id="img-izq" src="" alt="Personaje Izquierda" class="oculto">
+        <span id="placeholder-izq">Personaje 1</span>
+    </div>
+
+    <div class="personaje esquina-der">
+        <img id="img-der" src="" alt="Personaje Derecha" class="oculto">
+        <span id="placeholder-der">Personaje 2</span>
+    </div>
+
+    <!-- ESCENA 0: El Sobre Cerrado -->
+    <div id="contenedor-sobre" class="sobre-wrapper">
+        <div class="sobre" id="sobre">
+            <div class="solapa"></div>
+            <div class="cuerpo-sobre"></div>
+            <div class="sello-corazon">❤️</div>
+        </div>
+        <p class="instruccion">Toca el sobre para abrirlo</p>
+    </div>
+
+    <!-- ESCENA 1 a 3: La Carta Abierta -->
+    <div id="contenedor-carta" class="carta oculto">
+        <h2 id="titulo-escena">Capítulo 1</h2>
+        <p id="texto-carta">
+            Aquí irá la primera parte de tu mensaje especial...
+        </p>
+        <div class="controles">
+            <button id="btn-siguiente">Siguiente ✨</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
